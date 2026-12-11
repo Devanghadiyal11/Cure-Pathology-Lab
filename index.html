@@ -9,7 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet" />
     <!-- Add this line for the Google Search logo -->
- <link rel="icon" type="image/png" href="favicon.png" sizes="48x48">
+    <link rel="icon" type="image/png" href="favicon.png" sizes="48x48">
     <style>
         :root {
             --green: #1a8a6e;
@@ -717,11 +717,14 @@
         }
 
         .package-card {
+            background: var(--white);
             border-radius: 20px;
             padding: 32px 28px;
             border: 1px solid rgba(26, 138, 110, .15);
             transition: transform .25s, box-shadow .25s;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .package-card:hover {
@@ -766,6 +769,8 @@
 
         .package-tests {
             list-style: none;
+            margin-bottom: 24px;
+            flex-grow: 1;
         }
 
         .package-tests li {
@@ -789,6 +794,37 @@
 
         .package-card.featured .package-tests li::before {
             color: rgba(255, 255, 255, .9);
+        }
+
+        .package-book-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 11px 18px;
+            border-radius: 50px;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: rgba(26, 138, 110, .1);
+            color: var(--green);
+            border: 1px solid rgba(26, 138, 110, .25);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+
+        .package-book-btn:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .package-card.featured .package-book-btn {
+            background: #fff;
+            color: var(--green);
+            border-color: #fff;
+        }
+
+        .package-card.featured .package-book-btn:hover {
+            background: var(--light);
         }
 
         /* ── CONTACT ── */
@@ -906,6 +942,296 @@
             text-decoration: underline;
         }
 
+        /* ── ENHANCED INQUIRY FORM ── */
+        .inquiry-wrapper {
+            margin-top: 56px;
+            background: var(--white);
+            border-radius: 24px;
+            border: 1px solid rgba(26, 138, 110, .15);
+            box-shadow: 0 14px 48px rgba(13, 43, 34, .08);
+            display: grid;
+            grid-template-columns: 1fr 1.65fr;
+            overflow: hidden;
+            scroll-margin-top: 96px;
+        }
+
+        .inquiry-sidebar {
+            background: linear-gradient(155deg, var(--dark) 0%, #123c30 100%);
+            color: #fff;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .inquiry-sidebar-badge {
+            display: inline-block;
+            background: rgba(183, 228, 216, .15);
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(183, 228, 216, .25);
+        }
+
+        .inquiry-sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .inquiry-sidebar > div > p {
+            color: rgba(255, 255, 255, .7);
+            font-size: .88rem;
+            line-height: 1.65;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .inquiry-perks {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .inquiry-perks li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .88);
+            line-height: 1.5;
+        }
+
+        .inquiry-perk-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(26, 138, 110, .35);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .inquiry-direct-box {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .inquiry-direct-box span {
+            display: block;
+            font-size: .74rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: rgba(255, 255, 255, .55);
+            margin-bottom: 6px;
+        }
+
+        .inquiry-direct-box a {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .inquiry-direct-box a:hover {
+            color: var(--accent);
+        }
+
+        .inquiry-form-area {
+            padding: 40px 36px;
+        }
+
+        .inquiry-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .inquiry-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .inquiry-row .inquiry-group {
+            margin-bottom: 0;
+        }
+
+        .inquiry-group label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--dark);
+            letter-spacing: .02em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inquiry-group label span.opt {
+            font-weight: 400;
+            color: var(--gray);
+            font-size: .74rem;
+        }
+
+        .inquiry-group input,
+        .inquiry-group select,
+        .inquiry-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(26, 138, 110, .2);
+            background: var(--light);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            color: var(--dark);
+            outline: none;
+            transition: border-color .2s, background .2s, box-shadow .2s;
+        }
+
+        .inquiry-group input:focus,
+        .inquiry-group select:focus,
+        .inquiry-group textarea:focus {
+            border-color: var(--green);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(26, 138, 110, .1);
+        }
+
+        .inquiry-group textarea {
+            resize: vertical;
+            min-height: 96px;
+        }
+
+        /* Quick-select test pills */
+        .quick-tests-wrap {
+            margin-bottom: 18px;
+        }
+
+        .quick-tests-label {
+            font-size: .76rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .quick-test-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .test-pill {
+            background: var(--light);
+            color: var(--green2);
+            border: 1px solid rgba(26, 138, 110, .25);
+            border-radius: 50px;
+            padding: 5px 13px;
+            font-size: .78rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all .18s;
+        }
+
+        .test-pill:hover {
+            border-color: var(--green);
+            background: rgba(26, 138, 110, .1);
+        }
+
+        .test-pill.active {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+
+        .inquiry-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .inquiry-submit {
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 190px;
+        }
+
+        .inquiry-submit:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: .92rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background .2s, transform .15s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        .form-status {
+            margin-top: 16px;
+            font-size: .88rem;
+            line-height: 1.55;
+            font-weight: 500;
+            display: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(26, 138, 110, .12);
+            color: var(--green2);
+            border: 1px solid rgba(26, 138, 110, .3);
+        }
+
+        .form-status.error {
+            display: block;
+            background: #fff5f5;
+            color: var(--red);
+            border: 1px solid rgba(229, 62, 62, .3);
+        }
+
         /* ── FOOTER ── */
         footer {
             background: var(--dark);
@@ -962,7 +1288,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            /* centres every child horizontally */
             text-align: center;
         }
 
@@ -972,7 +1297,6 @@
             margin-bottom: 48px;
         }
 
-        /* override left-align defaults for section-label / title inside team */
         .team-header .section-label {
             display: block;
         }
@@ -987,9 +1311,7 @@
             gap: 28px;
             width: 100%;
             max-width: 860px;
-            /* constrain width */
             margin: 0 auto;
-            /* centre the grid */
         }
 
         .team-card {
@@ -1094,7 +1416,6 @@
             max-width: 720px;
             width: 100%;
             margin: 36px auto 0;
-            /* auto left/right centres it */
             text-align: left;
         }
 
@@ -1149,12 +1470,13 @@
                 padding: 72px 36px;
             }
 
-            .why-grid {
+            .why-grid,
+            .hc-grid {
                 gap: 36px;
             }
 
-            .hc-grid {
-                gap: 36px;
+            .inquiry-wrapper {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1189,7 +1511,7 @@
             }
 
             .nav-links.open {
-                max-height: 400px;
+                max-height: 440px;
                 padding: 8px 0 16px;
             }
 
@@ -1326,7 +1648,7 @@
                 padding: 18px 20px;
             }
 
-            /* CONTACT */
+            /* CONTACT & INQUIRY */
             .contact-grid {
                 grid-template-columns: 1fr;
                 gap: 24px;
@@ -1334,6 +1656,19 @@
 
             .map-placeholder iframe {
                 height: 240px;
+            }
+
+            .inquiry-sidebar,
+            .inquiry-form-area {
+                padding: 26px 20px;
+            }
+
+            .inquiry-row {
+                grid-template-columns: 1fr;
+            }
+
+            .inquiry-actions {
+                flex-direction: column;
             }
 
             /* FOOTER */
@@ -1442,6 +1777,7 @@
             <li><a href="#home-collection" onclick="closeNav()">Home Collection</a></li>
             <!-- <li><a href="#team" onclick="closeNav()">Our Team</a></li> -->
             <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+            <li><a href="#inquiry" onclick="closeNav()">Book / Inquiry</a></li>
         </ul>
 
         <div style="display:flex;align-items:center;gap:12px;">
@@ -1468,8 +1804,8 @@
             <p>Accurate, reliable &amp; affordable diagnostics delivered with care. From routine blood tests to
                 comprehensive health packages — all under one roof.</p>
             <div class="hero-btns">
-                <a href="tel:+919726422403" class="btn-primary">📞 Book Appointment</a>
-                <a href="#services" class="btn-secondary">Explore Services</a>
+                <a href="#inquiry" class="btn-primary">📋 Book Test / Inquiry</a>
+                <a href="tel:+919726422403" class="btn-secondary">📞 Call Now</a>
             </div>
         </div>
         <div class="hero-visual">
@@ -1549,7 +1885,7 @@
             <div class="service-card">
                 <div class="service-icon">🩸</div>
                 <h3>Blood Tests</h3>
-                <p>Complete blood count, blood sugar, cholesterol, liver & kidney function, thyroid, and many more
+                <p>Complete blood count, blood sugar, cholesterol, liver &amp; kidney function, thyroid, and many more
                     routine blood investigations.</p>
             </div>
             <div class="service-card">
@@ -1561,7 +1897,7 @@
             <div class="service-card">
                 <div class="service-icon">🧫</div>
                 <h3>Microbiology</h3>
-                <p>Culture & sensitivity tests, sputum analysis, and infection detection for accurate diagnosis and
+                <p>Culture &amp; sensitivity tests, sputum analysis, and infection detection for accurate diagnosis and
                     treatment guidance.</p>
             </div>
             <div class="service-card">
@@ -1599,10 +1935,11 @@
                                 <path d="M5 13l4 4L19 7" />
                             </svg></div>
                         <div class="why-item-text">
-                            <h4>Qualified & Experienced Staff</h4>
+                            <h4>Qualified &amp; Experienced Staff</h4>
                             <p>Led by Mrs. Piyusha Kateshiya, B.Sc. (Micro.), D.M.L.T. — a qualified medical lab
                                 technician with hands-on expertise.</p>
-                           <p>All diagnostic reports are strictly verified by a qualified Pathologist to ensure complete accuracy and reliability.</p>
+                            <p>All diagnostic reports are strictly verified by a qualified Pathologist to ensure complete
+                                accuracy and reliability.</p>
                         </div>
                     </li>
                     <li class="why-item">
@@ -1678,6 +2015,9 @@
                     <li>Haemoglobin</li>
                     <li>ESR</li>
                 </ul>
+                <button type="button" class="package-book-btn" onclick="bookPackage('Basic Wellness Package')">
+                    Book / Inquire →
+                </button>
             </div>
             <div class="package-card featured">
                 <div class="package-featured-badge">⭐ Most Popular</div>
@@ -1689,13 +2029,16 @@
                     <li>Kidney Function Test</li>
                     <li>Lipid Profile</li>
                     <li>Thyroid Profile (T3, T4, TSH)</li>
-                    <li>Blood Sugar (F&PP)</li>
+                    <li>Blood Sugar (F&amp;PP)</li>
                     <li>Urine Routine</li>
                 </ul>
+                <button type="button" class="package-book-btn" onclick="bookPackage('Full Body Checkup Package')">
+                    Book / Inquire →
+                </button>
             </div>
             <div class="package-card">
                 <div class="package-name">Diabetes Package</div>
-                <div class="package-desc">For diabetes management & monitoring</div>
+                <div class="package-desc">For diabetes management &amp; monitoring</div>
                 <ul class="package-tests">
                     <li>HbA1c</li>
                     <li>Fasting Blood Sugar</li>
@@ -1703,10 +2046,13 @@
                     <li>Kidney Function Test</li>
                     <li>Urine Microalbumin</li>
                 </ul>
+                <button type="button" class="package-book-btn" onclick="bookPackage('Diabetes Package')">
+                    Book / Inquire →
+                </button>
             </div>
         </div>
         <p style="text-align:center; margin-top:32px; color:var(--gray); font-size:.9rem;">
-            📞 Call us for pricing & custom package inquiries: <a href="tel:+919726422403"
+            📞 Call us for pricing &amp; custom package inquiries: <a href="tel:+919726422403"
                 style="color:var(--green); font-weight:600;">+91 97264 22403</a>
         </p>
     </section>
@@ -1722,7 +2068,7 @@
                 <div class="hc-step">
                     <div class="hc-step-num">1</div>
                     <div class="hc-step-text">
-                        <h4>Call or WhatsApp Us</h4>
+                        <h4>Call, WhatsApp, or Book Online</h4>
                         <p>Tell us which tests you need and your preferred time slot.</p>
                     </div>
                 </div>
@@ -1786,21 +2132,20 @@
                                 Floor, Nr. Vadigam Society,<br />Shak Market Rd, Ranip, Ahmedabad – 382480</div>
                         </div>
                     </div>
-                    <a href="tel:+919726422403" class="btn-primary"
-                        style="width:100%; display:block; text-align:center; margin-top:16px;">📞 Book Now</a>
+                    <a href="#inquiry" class="btn-primary"
+                        style="width:100%; display:block; text-align:center; margin-top:16px;">📋 Book Home Collection
+                        Online</a>
                 </div>
             </div>
         </div>
     </section>
 
-
-
-    <!-- CONTACT -->
+    <!-- CONTACT & INQUIRY -->
     <section class="section contact-bg" id="contact">
         <div class="section-label">Find Us</div>
-        <div class="section-title">Visit Our Lab</div>
-        <div class="section-sub">We are conveniently located in Ranip, Ahmedabad. Walk-in welcome during working hours.
-        </div>
+        <div class="section-title">Visit Our Lab or Send an Inquiry</div>
+        <div class="section-sub">We are conveniently located in Ranip, Ahmedabad. Walk-in welcome during working hours,
+            or book online below.</div>
         <div class="contact-grid">
             <div class="contact-info-cards">
                 <div class="contact-info-card">
@@ -1864,6 +2209,139 @@
                 </div>
             </div>
         </div>
+
+        <!-- ENHANCED INQUIRY & BOOKING FORM -->
+        <div class="inquiry-wrapper" id="inquiry">
+            <div class="inquiry-sidebar">
+                <div>
+                    <div class="inquiry-sidebar-badge">Fast Response</div>
+                    <h3>Book a Test or Ask a Question</h3>
+                    <p>Fill out the form to request test rates, book a health package, or schedule a doorstep sample
+                        collection in Ahmedabad.</p>
+                    <ul class="inquiry-perks">
+                        <li>
+                            <span class="inquiry-perk-dot">✓</span>
+                            <span>Quick callback from our lab team to confirm tests &amp; fasting instructions</span>
+                        </li>
+                        <li>
+                            <span class="inquiry-perk-dot">✓</span>
+                            <span>Hygienic home sample collection in Ranip, New Ranip &amp; nearby areas</span>
+                        </li>
+                        <li>
+                            <span class="inquiry-perk-dot">✓</span>
+                            <span>Digital PDF reports delivered straight to your WhatsApp &amp; Email</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="inquiry-direct-box">
+                    <span>Need Urgent Assistance?</span>
+                    <a href="tel:+919726422403">📞 +91 97264 22403</a>
+                </div>
+            </div>
+
+            <div class="inquiry-form-area">
+                <form id="inquiryForm" novalidate>
+                    <!-- Web3Forms Configuration -->
+                    <input type="hidden" name="access_key" value="cf991047-bbf4-4db5-8b7f-a8938ea60652" />
+                    <input type="hidden" name="subject" value="New Patient Inquiry – Cure Pathology Lab" />
+                    <input type="hidden" name="from_name" value="Cure Pathology Lab Website" />
+                    <input type="checkbox" name="botcheck" style="display: none;" />
+
+                    <div class="inquiry-row">
+                        <div class="inquiry-group">
+                            <label for="patientName">Patient Full Name *</label>
+                            <input type="text" id="patientName" name="Patient_Name" placeholder="e.g., Rajesh Patel"
+                                required />
+                        </div>
+                        <div class="inquiry-group">
+                            <label for="patientPhone">Phone / WhatsApp Number *</label>
+                            <input type="tel" id="patientPhone" name="Phone_Number" placeholder="e.g., 98765 43210"
+                                required />
+                        </div>
+                    </div>
+
+                    <div class="inquiry-row">
+                        <div class="inquiry-group">
+                            <label for="inquiryType">Service / Inquiry Type *</label>
+                            <select id="inquiryType" name="Inquiry_Type" onchange="toggleAddressField()" required>
+                                <option value="Home Sample Collection">Home Sample Collection</option>
+                                <option value="Health Package Inquiry">Health Package Inquiry</option>
+                                <option value="Test Pricing & Availability">Test Pricing &amp; Availability</option>
+                                <option value="Lab Visit Appointment">Lab Visit Appointment</option>
+                                <option value="Report / Other Query">Report / Other Query</option>
+                            </select>
+                        </div>
+                        <div class="inquiry-group">
+                            <label for="patientEmail">Email Address <span class="opt">(Optional)</span></label>
+                            <input type="email" id="patientEmail" name="email" placeholder="you@example.com" />
+                        </div>
+                    </div>
+
+                    <div class="inquiry-row">
+                        <div class="inquiry-group">
+                            <label for="preferredDate">Preferred Date <span class="opt">(Optional)</span></label>
+                            <input type="date" id="preferredDate" name="Preferred_Date" />
+                        </div>
+                        <div class="inquiry-group">
+                            <label for="preferredTime">Preferred Time Slot</label>
+                            <select id="preferredTime" name="Preferred_Time_Slot">
+                                <option value="Morning Fasting (7:30 AM – 10:30 AM)">Morning Fasting (7:30 AM – 10:30
+                                    AM)</option>
+                                <option value="Late Morning (10:30 AM – 1:00 PM)">Late Morning (10:30 AM – 1:00 PM)
+                                </option>
+                                <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
+                                <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00 PM – 8:30 PM)</option>
+                                <option value="Anytime / Call to Decide">Anytime / Call to Decide</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="inquiry-group" id="addressGroup">
+                        <label for="patientAddress">Home Collection Area / Address <span class="opt">(For doorstep
+                                visit)</span></label>
+                        <input type="text" id="patientAddress" name="Home_Address"
+                            placeholder="House/Flat No., Society, Landmark, Area (e.g., Ranip, New Ranip, Sabarmati)" />
+                    </div>
+
+                    <div class="quick-tests-wrap">
+                        <span class="quick-tests-label">Quick-Add Common Tests / Packages (Tap to select):</span>
+                        <div class="quick-test-pills">
+                            <button type="button" class="test-pill" onclick="toggleTestPill(this, 'Full Body Checkup')">+
+                                Full Body Checkup</button>
+                            <button type="button" class="test-pill" onclick="toggleTestPill(this, 'Basic Wellness')">+
+                                Basic Wellness</button>
+                            <button type="button" class="test-pill" onclick="toggleTestPill(this, 'CBC')">+ CBC</button>
+                            <button type="button" class="test-pill"
+                                onclick="toggleTestPill(this, 'Thyroid Profile (T3, T4, TSH)')">+ Thyroid</button>
+                            <button type="button" class="test-pill"
+                                onclick="toggleTestPill(this, 'Blood Sugar / HbA1c')">+ Diabetes (HbA1c)</button>
+                            <button type="button" class="test-pill" onclick="toggleTestPill(this, 'Lipid Profile')">+
+                                Lipid Profile</button>
+                            <button type="button" class="test-pill"
+                                onclick="toggleTestPill(this, 'Vitamin D & B12')">+ Vitamin D &amp; B12</button>
+                        </div>
+                    </div>
+
+                    <div class="inquiry-group">
+                        <label for="patientMessage">Tests Needed / Your Message *</label>
+                        <textarea id="patientMessage" name="Tests_and_Message"
+                            placeholder="Write the test names, doctor's prescription details, or any questions you have..."
+                            required></textarea>
+                    </div>
+
+                    <div class="inquiry-actions">
+                        <button type="submit" class="btn-primary inquiry-submit" id="submitBtn">
+                            ✉️ Send Inquiry to Lab
+                        </button>
+                        <button type="button" class="btn-whatsapp" onclick="sendViaWhatsApp()">
+                            💬 Send on WhatsApp
+                        </button>
+                    </div>
+
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
     </section>
 
     <!-- FOOTER -->
@@ -1875,6 +2353,7 @@
             <a href="#packages">Health Packages</a>
             <a href="#home-collection">Home Collection</a>
             <a href="#contact">Contact</a>
+            <a href="#inquiry">Book / Inquiry</a>
             <a href="tel:+919726422403">+91 97264 22403</a>
         </div>
         <hr class="footer-divider" />
@@ -1893,12 +2372,173 @@
             document.getElementById('navLinks').classList.remove('open');
             document.getElementById('hamburger').classList.remove('open');
         }
-        // close on outside click
         document.addEventListener('click', function (e) {
             const nav = document.getElementById('navLinks');
             const btn = document.getElementById('hamburger');
             if (!nav.contains(e.target) && !btn.contains(e.target)) closeNav();
         });
+
+        // Set minimum selectable date to today
+        const dateInput = document.getElementById('preferredDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+
+        // Show/hide Home Address field based on inquiry type
+        function toggleAddressField() {
+            const type = document.getElementById('inquiryType').value;
+            const addrGroup = document.getElementById('addressGroup');
+            if (type === 'Lab Visit Appointment') {
+                addrGroup.style.display = 'none';
+            } else {
+                addrGroup.style.display = 'flex';
+            }
+        }
+
+        // Quick-add test pills into message box
+        function toggleTestPill(btn, testName) {
+            const msgBox = document.getElementById('patientMessage');
+            btn.classList.toggle('active');
+            let items = msgBox.value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            if (btn.classList.contains('active')) {
+                if (!items.includes(testName)) items.push(testName);
+            } else {
+                items = items.filter(item => item !== testName);
+            }
+            msgBox.value = items.join(', ');
+        }
+
+        // Pre-fill form when user clicks "Book / Inquire" on a Package Card
+        function bookPackage(packageName) {
+            const inquirySection = document.getElementById('inquiry');
+            const typeSelect = document.getElementById('inquiryType');
+            const msgBox = document.getElementById('patientMessage');
+
+            typeSelect.value = 'Health Package Inquiry';
+            toggleAddressField();
+
+            if (!msgBox.value.includes(packageName)) {
+                msgBox.value = msgBox.value
+                    ? packageName + ', ' + msgBox.value
+                    : 'I would like to book / know the price for: ' + packageName;
+            }
+
+            inquirySection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('patientName').focus(), 500);
+        }
+
+        // Validate essential fields
+        function validateFormFields() {
+            const name = document.getElementById('patientName').value.trim();
+            const phone = document.getElementById('patientPhone').value.trim();
+            const message = document.getElementById('patientMessage').value.trim();
+            const digitsOnly = phone.replace(/\D/g, '');
+            const formStatus = document.getElementById('formStatus');
+
+            if (!name) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = '⚠️ Please enter the patient\'s full name.';
+                document.getElementById('patientName').focus();
+                return false;
+            }
+            if (digitsOnly.length < 10) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = '⚠️ Please enter a valid 10-digit phone or WhatsApp number.';
+                document.getElementById('patientPhone').focus();
+                return false;
+            }
+            if (!message) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = '⚠️ Please select or type the tests needed or your question.';
+                document.getElementById('patientMessage').focus();
+                return false;
+            }
+            return true;
+        }
+
+        // Option A: Send directly to Gmail via Web3Forms
+        const inquiryForm = document.getElementById('inquiryForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+
+        inquiryForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
+
+            if (!validateFormFields()) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending Inquiry...';
+
+            const formData = new FormData(inquiryForm);
+            const payload = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent = '✓ Inquiry sent successfully! Our Cure Pathology Lab team will call or WhatsApp you shortly to confirm.';
+                    inquiryForm.reset();
+                    document.querySelectorAll('.test-pill.active').forEach(p => p.classList.remove('active'));
+                    toggleAddressField();
+                } else {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = 'Could not send via email right now. Please tap "Send on WhatsApp" or call +91 97264 22403.';
+                }
+            } catch (err) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = 'Network error. Please tap "Send on WhatsApp" or call +91 97264 22403.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✉️ Send Inquiry to Lab';
+            }
+        });
+
+        // Option B: Instant WhatsApp Pre-fill
+        function sendViaWhatsApp() {
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
+
+            if (!validateFormFields()) return;
+
+            const name = document.getElementById('patientName').value.trim();
+            const phone = document.getElementById('patientPhone').value.trim();
+            const type = document.getElementById('inquiryType').value;
+            const date = document.getElementById('preferredDate').value || 'Not specified';
+            const slot = document.getElementById('preferredTime').value;
+            const address = document.getElementById('patientAddress').value.trim();
+            const message = document.getElementById('patientMessage').value.trim();
+
+            let text = `*New Inquiry – Cure Pathology Lab*\n` +
+                `*Name:* ${name}\n` +
+                `*Phone:* ${phone}\n` +
+                `*Type:* ${type}\n` +
+                `*Preferred Date:* ${date}\n` +
+                `*Time Slot:* ${slot}\n`;
+
+            if (address && type !== 'Lab Visit Appointment') {
+                text += `*Address:* ${address}\n`;
+            }
+            text += `*Tests / Message:* ${message}`;
+
+            const whatsappUrl = `https://wa.me/919726422403?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        }
     </script>
 </body>
 
