@@ -2461,7 +2461,7 @@
             return true;
         }
 
-        // Option A: Send directly to Gmail via Web3Forms
+        // Option A: Send directly to Gmail via Web3Forms with dynamic patient name
         const inquiryForm = document.getElementById('inquiryForm');
         const submitBtn = document.getElementById('submitBtn');
         const formStatus = document.getElementById('formStatus');
@@ -2476,8 +2476,13 @@
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending Inquiry...';
 
+            const patientName = document.getElementById('patientName').value.trim();
             const formData = new FormData(inquiryForm);
             const payload = Object.fromEntries(formData);
+
+            // Inject real patient name into email subject & sender name
+            payload.subject = `New Patient Inquiry: ${patientName} – Cure Pathology Lab`;
+            payload.from_name = `${patientName} – Cure Pathology Lab`;
 
             try {
                 const response = await fetch('https://api.web3forms.com/submit', {
