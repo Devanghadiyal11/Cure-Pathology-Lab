@@ -2357,17 +2357,16 @@
         </div>
     </footer>
 
-    <script>
+   <script>
         // ── EMAILJS CONFIGURATION ──
         const EMAILJS_SERVICE_ID = 'service_nf58qp9';
-        const EMAILJS_TEMPLATE_ID = 'template_u3o6cw6'; // Paste your EmailJS Template ID here
-        const EMAILJS_PUBLIC_KEY = 'fMPAf_sqkq1pbT92L';   // Paste your EmailJS Public Key here
+        const EMAILJS_TEMPLATE_ID = 'template_u3o6cw6';          // Paste your EmailJS Template ID
+        const EMAILJS_PUBLIC_KEY = 'fMPAf_sqkq1pbT92L';            // Paste your EmailJS Public Key
+        const RECEIVER_EMAIL = 'devanghadiyal1012@gmail.com';   // Change to 'curepathology.amd@gmail.com' when live
 
-        (function () {
-            if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
-                emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-            }
-        })();
+        if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+            emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        }
 
         function toggleNav() {
             const nav = document.getElementById('navLinks');
@@ -2396,21 +2395,14 @@
         function toggleAddressField() {
             const type = document.getElementById('inquiryType').value;
             const addrGroup = document.getElementById('addressGroup');
-            if (type === 'Lab Visit Appointment') {
-                addrGroup.style.display = 'none';
-            } else {
-                addrGroup.style.display = 'flex';
-            }
+            addrGroup.style.display = (type === 'Lab Visit Appointment') ? 'none' : 'flex';
         }
 
         // Quick-add test pills into message box
         function toggleTestPill(btn, testName) {
             const msgBox = document.getElementById('patientMessage');
             btn.classList.toggle('active');
-            let items = msgBox.value
-                .split(',')
-                .map(s => s.trim())
-                .filter(Boolean);
+            let items = msgBox.value.split(',').map(s => s.trim()).filter(Boolean);
 
             if (btn.classList.contains('active')) {
                 if (!items.includes(testName)) items.push(testName);
@@ -2480,6 +2472,18 @@
 
             if (!validateFormFields()) return;
 
+            if (!window.emailjs) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = '⚠️ EmailJS script was blocked by browser/ad-blocker. Please disable ad-blocker or use WhatsApp.';
+                return;
+            }
+
+            if (EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID' || EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = '⚠️ Please paste your real EMAILJS_TEMPLATE_ID and EMAILJS_PUBLIC_KEY in the script.';
+                return;
+            }
+
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending Inquiry...';
 
@@ -2488,7 +2492,7 @@
             let whatsappDigits = phone.replace(/\D/g, '');
             if (whatsappDigits.length === 10) whatsappDigits = '91' + whatsappDigits;
 
-            const email = document.getElementById('patientEmail').value.trim() || 'Not provided';
+            const email = document.getElementById('patientEmail').value.trim() || RECEIVER_EMAIL;
             const inquiryType = document.getElementById('inquiryType').value;
             const preferredDate = document.getElementById('preferredDate').value || 'Not specified';
             const preferredTime = document.getElementById('preferredTime').value;
@@ -2506,6 +2510,7 @@
             });
 
             const templateParams = {
+                to_email: RECEIVER_EMAIL.trim(),
                 Patient_Name: patientName,
                 name: patientName,
                 from_name: `${patientName} – Cure Pathology Lab`,
@@ -2524,10 +2529,10 @@
 
             try {
                 await emailjs.send(
-                    EMAILJS_SERVICE_ID,
-                    EMAILJS_TEMPLATE_ID,
+                    EMAILJS_SERVICE_ID.trim(),
+                    EMAILJS_TEMPLATE_ID.trim(),
                     templateParams,
-                    { publicKey: EMAILJS_PUBLIC_KEY }
+                    { publicKey: EMAILJS_PUBLIC_KEY.trim() }
                 );
 
                 formStatus.className = 'form-status success';
@@ -2537,8 +2542,11 @@
                 toggleAddressField();
             } catch (err) {
                 console.error('EmailJS Error:', err);
+                const exactReason = typeof err === 'string'
+                    ? err
+                    : (err && (err.text || err.message)) || 'Unknown EmailJS error';
                 formStatus.className = 'form-status error';
-                formStatus.textContent = 'Could not send via email right now. Please tap "Send on WhatsApp" or call +91 97264 22403.';
+                formStatus.textContent = `Could not send via email (${exactReason}). Please tap "Send on WhatsApp" or call +91 97264 22403.`;
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = '✉️ Send Inquiry to Lab';
