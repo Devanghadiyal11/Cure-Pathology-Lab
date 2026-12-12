@@ -10,6 +10,8 @@
         rel="stylesheet" />
     <!-- Add this line for the Google Search logo -->
     <link rel="icon" type="image/png" href="favicon.png" sizes="48x48">
+    <!-- EmailJS Browser SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         :root {
             --green: #1a8a6e;
@@ -2210,7 +2212,7 @@
             </div>
         </div>
 
-        <!-- ENHANCED INQUIRY & BOOKING FORM (GOOGLE APPS SCRIPT) -->
+        <!-- ENHANCED INQUIRY & BOOKING FORM (EMAILJS) -->
         <div class="inquiry-wrapper" id="inquiry">
             <div class="inquiry-sidebar">
                 <div>
@@ -2241,9 +2243,6 @@
 
             <div class="inquiry-form-area">
                 <form id="inquiryForm" novalidate>
-                    <!-- Honeypot Spam Protection -->
-                    <input type="checkbox" name="botcheck" style="display: none;" />
-
                     <div class="inquiry-row">
                         <div class="inquiry-group">
                             <label for="patientName">Patient Full Name *</label>
@@ -2359,8 +2358,16 @@
     </footer>
 
     <script>
-        // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
-        const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+        // ── EMAILJS CONFIGURATION ──
+        const EMAILJS_SERVICE_ID = 'service_nf58qp9';
+        const EMAILJS_TEMPLATE_ID = 'template_u3o6cw6'; // Paste your EmailJS Template ID here
+        const EMAILJS_PUBLIC_KEY = 'fMPAf_sqkq1pbT92L';   // Paste your EmailJS Public Key here
+
+        (function () {
+            if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+                emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+            }
+        })();
 
         function toggleNav() {
             const nav = document.getElementById('navLinks');
@@ -2461,7 +2468,7 @@
             return true;
         }
 
-        // Option A: Send directly to Gmail via Google Apps Script
+        // Option A: Send directly to Gmail via EmailJS
         const inquiryForm = document.getElementById('inquiryForm');
         const submitBtn = document.getElementById('submitBtn');
         const formStatus = document.getElementById('formStatus');
@@ -2473,43 +2480,65 @@
 
             if (!validateFormFields()) return;
 
-            if (!SCRIPT_URL || SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbyjyZie86ASjT_hkakj01TSW2SY9n085fNs7QxfxmwT3W9ZT4lDWV2ObkStGGW6Hfh4yQ/exec') {
-                formStatus.className = 'form-status error';
-                formStatus.textContent = '⚠️ Please add your Google Apps Script Web App URL in SCRIPT_URL first.';
-                return;
-            }
-
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending Inquiry...';
 
-            const formData = new FormData(inquiryForm);
-            const payload = Object.fromEntries(formData);
-            payload.botcheck = inquiryForm.querySelector('[name="botcheck"]').checked;
+            const patientName = document.getElementById('patientName').value.trim();
+            const phone = document.getElementById('patientPhone').value.trim();
+            let whatsappDigits = phone.replace(/\D/g, '');
+            if (whatsappDigits.length === 10) whatsappDigits = '91' + whatsappDigits;
+
+            const email = document.getElementById('patientEmail').value.trim() || 'Not provided';
+            const inquiryType = document.getElementById('inquiryType').value;
+            const preferredDate = document.getElementById('preferredDate').value || 'Not specified';
+            const preferredTime = document.getElementById('preferredTime').value;
+            const homeAddress = (inquiryType === 'Lab Visit Appointment')
+                ? 'Lab Visit (N/A)'
+                : (document.getElementById('patientAddress').value.trim() || 'Not provided');
+            const message = document.getElementById('patientMessage').value.trim();
+            const submittedTime = new Date().toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+
+            const templateParams = {
+                Patient_Name: patientName,
+                name: patientName,
+                from_name: `${patientName} – Cure Pathology Lab`,
+                subject: `New Patient Inquiry: ${patientName} – Cure Pathology Lab`,
+                Phone_Number: phone,
+                whatsapp_phone: whatsappDigits,
+                email: email,
+                Inquiry_Type: inquiryType,
+                Preferred_Date: preferredDate,
+                Preferred_Time_Slot: preferredTime,
+                Home_Address: homeAddress,
+                Tests_and_Message: message,
+                message: message,
+                time: submittedTime
+            };
 
             try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_ID,
+                    templateParams,
+                    { publicKey: EMAILJS_PUBLIC_KEY }
+                );
 
-                if (result.success) {
-                    formStatus.className = 'form-status success';
-                    formStatus.textContent = '✓ Inquiry sent successfully! Our Cure Pathology Lab team will call or WhatsApp you shortly to confirm.';
-                    inquiryForm.reset();
-                    document.querySelectorAll('.test-pill.active').forEach(p => p.classList.remove('active'));
-                    toggleAddressField();
-                } else {
-                    formStatus.className = 'form-status error';
-                    formStatus.textContent = 'Could not send via email right now. Please tap "Send on WhatsApp" or call +91 97264 22403.';
-                }
+                formStatus.className = 'form-status success';
+                formStatus.textContent = '✓ Inquiry sent successfully! Our Cure Pathology Lab team will call or WhatsApp you shortly to confirm.';
+                inquiryForm.reset();
+                document.querySelectorAll('.test-pill.active').forEach(p => p.classList.remove('active'));
+                toggleAddressField();
             } catch (err) {
+                console.error('EmailJS Error:', err);
                 formStatus.className = 'form-status error';
-                formStatus.textContent = 'Network error. Please tap "Send on WhatsApp" or call +91 97264 22403.';
+                formStatus.textContent = 'Could not send via email right now. Please tap "Send on WhatsApp" or call +91 97264 22403.';
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = '✉️ Send Inquiry to Lab';
